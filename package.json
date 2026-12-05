@@ -1,0 +1,12 @@
+{
+  "name": "who-holds-the-keys",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Test prototype: will an IT admin remove unneeded admin access when shown what removing it would break?",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "participant": "P6",
+  "startedAt": "2026-12-13T15:00:00.000Z",
+  "finishedAt": "2026-12-13T15:13:06.000Z",
+  "findingOrder": [
+    "F04",
+    "F12",
+    "F07",
+    "F06",
+    "F05",
+    "F09",
+    "F11",
+    "F01",
+    "F10",
+    "F02",
+    "F03",
+    "F08"
+  ],
+  "decisions": [
+    {
+      "findingId": "F04",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 62
+    },
+    {
+      "findingId": "F12",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "other",
+      "reasonOther": "It is the emergency account.",
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 79
+    },
+    {
+      "findingId": "F07",
+      "choice": "downgrade",
+      "downgradeTo": "billing_admin",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 36
+    },
+    {
+      "findingId": "F06",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 53
+    },
+    {
+      "findingId": "F05",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": false,
+      "seconds": 70
+    },
+    {
+      "findingId": "F09",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "not-my-call",
+      "reasonOther": null,
+      "askWho": "manager",
+      "previewOpened": true,
+      "seconds": 27
+    },
+    {
+      "findingId": "F11",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": true,
+      "seconds": 44
+    },
+    {
+      "findingId": "F01",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 61
+    },
+    {
+      "findingId": "F10",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": true,
+      "seconds": 78
+    },
+    {
+      "findingId": "F02",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "not-my-call",
+      "reasonOther": null,
+      "askWho": "manager",
+      "previewOpened": false,
+      "seconds": 35
+    },
+    {
+      "findingId": "F03",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 52
+    },
+    {
+      "findingId": "F08",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "not-sure-who",
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 69
+    }
+  ],
+  "wrapUp": {
+    "canActAlone": "yes-all",
+    "previewMeans": "nothing-blocked-90-days",
+    "whatWouldStop": "Nothing, if the preview is right."
+  }
+}

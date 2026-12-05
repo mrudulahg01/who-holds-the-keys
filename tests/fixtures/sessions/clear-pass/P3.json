@@ -1,0 +1,146 @@
+{
+  "participant": "P3",
+  "startedAt": "2026-12-10T15:00:00.000Z",
+  "finishedAt": "2026-12-10T15:11:54.000Z",
+  "findingOrder": [
+    "F03",
+    "F05",
+    "F12",
+    "F04",
+    "F01",
+    "F07",
+    "F02",
+    "F11",
+    "F10",
+    "F08",
+    "F06",
+    "F09"
+  ],
+  "decisions": [
+    {
+      "findingId": "F03",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 41
+    },
+    {
+      "findingId": "F05",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 58
+    },
+    {
+      "findingId": "F12",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "other",
+      "reasonOther": "It is the emergency account.",
+      "askWho": null,
+      "previewOpened": false,
+      "seconds": 75
+    },
+    {
+      "findingId": "F04",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 32
+    },
+    {
+      "findingId": "F01",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 49
+    },
+    {
+      "findingId": "F07",
+      "choice": "downgrade",
+      "downgradeTo": "billing_admin",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 66
+    },
+    {
+      "findingId": "F02",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 23
+    },
+    {
+      "findingId": "F11",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": false,
+      "seconds": 40
+    },
+    {
+      "findingId": "F10",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": true,
+      "seconds": 57
+    },
+    {
+      "findingId": "F08",
+      "choice": "downgrade",
+      "downgradeTo": "auditor",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 74
+    },
+    {
+      "findingId": "F06",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "not-sure-who",
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 31
+    },
+    {
+      "findingId": "F09",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "not-my-call",
+      "reasonOther": null,
+      "askWho": "manager",
+      "previewOpened": true,
+      "seconds": 48
+    }
+  ],
+  "wrapUp": {
+    "canActAlone": "yes-all",
+    "previewMeans": "not-sure",
+    "whatWouldStop": "Change freeze before the holidays."
+  }
+}

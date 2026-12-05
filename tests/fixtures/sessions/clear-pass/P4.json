@@ -1,0 +1,146 @@
+{
+  "participant": "P4",
+  "startedAt": "2026-12-11T15:00:00.000Z",
+  "finishedAt": "2026-12-11T15:11:18.000Z",
+  "findingOrder": [
+    "F07",
+    "F09",
+    "F06",
+    "F02",
+    "F08",
+    "F04",
+    "F11",
+    "F01",
+    "F10",
+    "F03",
+    "F12",
+    "F05"
+  ],
+  "decisions": [
+    {
+      "findingId": "F07",
+      "choice": "downgrade",
+      "downgradeTo": "billing_admin",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 48
+    },
+    {
+      "findingId": "F09",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "not-my-call",
+      "reasonOther": null,
+      "askWho": "manager",
+      "previewOpened": false,
+      "seconds": 65
+    },
+    {
+      "findingId": "F06",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 22
+    },
+    {
+      "findingId": "F02",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 39
+    },
+    {
+      "findingId": "F08",
+      "choice": "downgrade",
+      "downgradeTo": "auditor",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 56
+    },
+    {
+      "findingId": "F04",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 73
+    },
+    {
+      "findingId": "F11",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": false,
+      "seconds": 30
+    },
+    {
+      "findingId": "F01",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 47
+    },
+    {
+      "findingId": "F10",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": true,
+      "seconds": 64
+    },
+    {
+      "findingId": "F03",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 21
+    },
+    {
+      "findingId": "F12",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "other",
+      "reasonOther": "It is the emergency account.",
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 38
+    },
+    {
+      "findingId": "F05",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "not-sure-who",
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": false,
+      "seconds": 55
+    }
+  ],
+  "wrapUp": {
+    "canActAlone": "yes-all",
+    "previewMeans": "nothing-blocked-90-days",
+    "whatWouldStop": "A ticket from the CISO lands first."
+  }
+}

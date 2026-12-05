@@ -1,0 +1,146 @@
+{
+  "participant": "P5",
+  "startedAt": "2026-12-12T15:00:00.000Z",
+  "finishedAt": "2026-12-12T15:11:42.000Z",
+  "findingOrder": [
+    "F08",
+    "F02",
+    "F05",
+    "F04",
+    "F12",
+    "F09",
+    "F06",
+    "F11",
+    "F01",
+    "F07",
+    "F10",
+    "F03"
+  ],
+  "decisions": [
+    {
+      "findingId": "F08",
+      "choice": "downgrade",
+      "downgradeTo": "auditor",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": false,
+      "seconds": 55
+    },
+    {
+      "findingId": "F02",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 72
+    },
+    {
+      "findingId": "F05",
+      "choice": "remove",
+      "downgradeTo": null,
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 29
+    },
+    {
+      "findingId": "F04",
+      "choice": "downgrade",
+      "downgradeTo": "viewer",
+      "reason": null,
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 46
+    },
+    {
+      "findingId": "F12",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "other",
+      "reasonOther": "It is the emergency account.",
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 63
+    },
+    {
+      "findingId": "F09",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "not-my-call",
+      "reasonOther": null,
+      "askWho": "manager",
+      "previewOpened": false,
+      "seconds": 20
+    },
+    {
+      "findingId": "F06",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "not-my-call",
+      "reasonOther": null,
+      "askWho": "manager",
+      "previewOpened": true,
+      "seconds": 37
+    },
+    {
+      "findingId": "F11",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": true,
+      "seconds": 54
+    },
+    {
+      "findingId": "F01",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "no-reward",
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 71
+    },
+    {
+      "findingId": "F07",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "not-my-call",
+      "reasonOther": null,
+      "askWho": "manager",
+      "previewOpened": true,
+      "seconds": 28
+    },
+    {
+      "findingId": "F10",
+      "choice": "ask",
+      "downgradeTo": null,
+      "reason": "might-break",
+      "reasonOther": null,
+      "askWho": "tool-owner",
+      "previewOpened": false,
+      "seconds": 45
+    },
+    {
+      "findingId": "F03",
+      "choice": "keep",
+      "downgradeTo": null,
+      "reason": "no-time",
+      "reasonOther": null,
+      "askWho": null,
+      "previewOpened": true,
+      "seconds": 62
+    }
+  ],
+  "wrapUp": {
+    "canActAlone": "some",
+    "previewMeans": "nothing-will-break",
+    "whatWouldStop": "I would want the owner to confirm before I touch it."
+  }
+}
