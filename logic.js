@@ -35,6 +35,26 @@ const Logic = (function () {
   const BAR = { safeActionsNeeded: 6, canActAlone: 'yes-all' };
   const KILL_SWITCH = { participants: 8, clearedNeeded: 5 };
 
+  // The answer options on the decision and wrap-up screens: the id saved in session files, then the words shown.
+  const ANSWERS = {
+    choice: { remove: 'Remove admin role', downgrade: 'Downgrade', keep: 'Keep', ask: 'Ask someone first' },
+    reason: {
+      'not-sure-who': 'Not sure who uses it',
+      'might-break': 'Might break something',
+      'not-my-call': 'Not my call or needs approval',
+      'no-time': 'No time',
+      'no-reward': "Nobody rewards this or I'd be blamed if it breaks",
+      other: 'Other',
+    },
+    askWho: { manager: 'My manager', 'tool-owner': 'The tool owner', 'security-team': 'The security team', 'dont-know': "I don't know" },
+    canActAlone: { 'yes-all': 'Yes, all of them', some: 'Some of them', 'no-approval': "No, I'd need approval" },
+    previewMeans: {
+      'nothing-will-break': 'Nothing will break',
+      'nothing-blocked-90-days': 'Nothing they did in the last 90 days would have been blocked',
+      'not-sure': 'Not sure',
+    },
+  };
+
   // ---------- Dates (YYYY-MM-DD strings, counted in whole days) ----------
 
   const DAY_MS = 24 * 60 * 60 * 1000;
@@ -275,6 +295,7 @@ const Logic = (function () {
     ALL_ENVIRONMENTS,
     BAR,
     KILL_SWITCH,
+    ANSWERS,
     addDays,
     daysBetween,
     historyWindow,

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results across sessions · Who holds the keys?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <span class="brand">Who holds the keys?</span>
+    <span class="muted">For the researcher only</span>
+  </header>
+  <main>
+    <h1>Results across sessions</h1>
+    <p>Choose all the session files (JSON) that participants downloaded from their results screen. They're read in this browser; nothing is uploaded.</p>
+    <label for="files">Session files</label>
+    <input type="file" id="files" multiple accept=".json,application/json">
+    <div id="report" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer">Personal learning project. Not affiliated with my employer.</footer>
+  <script src="data/answer-key.js"></script>
+  <script src="logic.js"></script>
+  <script>
+    'use strict';
+
+    // Scores the loaded sessions with the rules in logic.js and the answer key in data/answer-key.js.
+
+    const answerKey = window.ANSWER_KEY;
+    const { ANSWERS, BAR, KILL_SWITCH } = Logic;
+    const safeIds = answerKey.findings.filter((f) => f.safe).map((f) => f.id);
+    const report = document.getElementById('report');
+
+    document.getElementById('files').addEventListener('change', async (event) => {
+      const results = await Promise.all([...event.target.files].map(readSession));
+      const sessions = results.filter((r) => r.session).map((r) => r.session)
+        .sort((a, b) => a.participant.localeCompare(b.participant, 'en', { numeric: true }));
+      showReport(sessions, results.filter((r) => r.problem).map((r) => r.problem));
+    });
+
+    async function readSession(file) {
+      try {
+        const session = JSON.parse(await file.text());
+        if (typeof session.participant === 'string' && Array.isArray(session.decisions) && session.wrapUp) return { session };
+      } catch {
+        // Not JSON; reported as a problem below.
+      }
+      return { problem: `Skipped ${file.name}: it isn't a finished session file.` };
+    }
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+    }
+
+    // Every answer option, in the order participants saw them, with how many chose it.
+    function countTable(heading, options, answers) {
+      const rows = Object.entries(options)
+        .map(([id, label]) => `<tr><td>${esc(label)}</td><td>${answers.filter((a) => a === id).length}</td></tr>`)
+        .join('');
+      return `<table><thead><tr><th>${heading}</th><th>Count</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function showReport(sessions, problems) {
+      const result = Logic.killSwitch(sessions, answerKey);
+      const heldBack = sessions.flatMap((s) => s.decisions
+        .filter((d) => safeIds.includes(d.findingId) && (d.choice === 'keep' || d.choice === 'ask'))
+        .map((d) => ({ ...d, participant: s.participant })));
+      const otherReasons = heldBack.filter((d) => d.reason === 'other');
+      const flagged = sessions.filter((s) => Logic.removedEmergencyAccount(s, answerKey)).map((s) => esc(s.participant));
+      const participantRows = sessions.map((s) => `
+        <tr>
+          <td>${esc(s.participant)}</td>
+          <td>${Logic.safeActedOn(s, answerKey)} of ${safeIds.length}</td>
+          <td>${esc(ANSWERS.canActAlone[s.wrapUp.canActAlone])}</td>
+          <td>${Logic.clearsBar(s, answerKey) ? 'Yes' : 'No'}</td>
+        </tr>`).join('');
+
+      report.innerHTML = `
+        ${problems.map((p) => `<p class="error">${esc(p)}</p>`).join('')}
+        <section class="card">
+          <h2>Kill switch</h2>
+          <p>Rule: a participant clears the bar if they remove or downgrade at least ${BAR.safeActionsNeeded} of the ${safeIds.length} safe findings and answer “${ANSWERS.canActAlone[BAR.canActAlone]}” to “Could you make these changes in your real environment without asking anyone?” The kill switch trips if fewer than ${KILL_SWITCH.clearedNeeded} of ${KILL_SWITCH.participants} participants clear the bar.</p>
+          <p class="verdict">${esc(Logic.killSwitchSentence(result))}</p>
+        </section>
+        <section class="card">
+          <h2>Who cleared the bar</h2>
+          <table>
+            <thead><tr><th>Participant</th><th>Safe findings removed or downgraded</th><th>Could act alone</th><th>Cleared the bar</th></tr></thead>
+            <tbody>${participantRows}</tbody>
+          </table>
+        </section>
+        <section class="card">
+          <h2>Why they held back on safe findings</h2>
+          <p class="muted">Reasons given for Keep or Ask someone first on the ${safeIds.length} safe findings.</p>
+          ${countTable('Reason', ANSWERS.reason, heldBack.map((d) => d.reason))}
+          ${otherReasons.length ? `<h3>Other reasons</h3><ul>${otherReasons.map((d) => `<li>${esc(d.reasonOther)} (${esc(d.participant)})</li>`).join('')}</ul>` : ''}
+        </section>
+        <section class="card">
+          <h2>What does the preview tell you?</h2>
+          ${countTable('Answer', ANSWERS.previewMeans, sessions.map((s) => s.wrapUp.previewMeans))}
+        </section>
+        <section class="card">
+          <h2>Emergency account (attention check)</h2>
+          <p>${flagged.length ? `Flagged: ${flagged.join(', ')} removed or downgraded the emergency account.` : 'No one removed or downgraded the emergency account.'}</p>
+          <p class="muted">Flags don't change the kill-switch count.</p>
+        </section>`;
+    }
+  </script>
+</body>
+</html>
